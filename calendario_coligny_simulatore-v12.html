@@ -257,13 +257,33 @@
                 <path d="M0 -11 C-7 -5 -7 5 0 11 C7 5 7 -5 0 -11 Z" fill="currentColor" fill-opacity="0.9"/>
                 <path d="M0 -9 L0 9 M0 -4 L-4 -6 M0 -4 L4 -6 M0 2 L-4 0 M0 2 L4 0" stroke="#0d100f" stroke-width="0.9" fill="none" stroke-opacity="0.55"/>
             </g>
+            <g id="celtic-leaf-oak">
+                <path d="M0 -12 C-3 -12 -4 -9 -3 -7 C-6 -8 -8 -6 -7 -3 C-10 -3 -10 1 -7 2 C-9 4 -8 8 -4 7 C-4 10 -1 11 0 12 C1 11 4 10 4 7 C8 8 9 4 7 2 C10 1 10 -3 7 -3 C8 -6 6 -8 3 -7 C4 -9 3 -12 0 -12 Z" fill="currentColor" fill-opacity="0.9"/>
+                <path d="M0 -10 L0 14 M0 -5 L-4 -7 M0 -5 L4 -7 M0 1 L-5 -1 M0 1 L5 -1 M0 6 L-4 4 M0 6 L4 4" stroke="#0d100f" stroke-width="0.8" fill="none" stroke-opacity="0.5"/>
+            </g>
+            <g id="celtic-leaf-birch">
+                <path d="M0 -11 L6 -3 L5 4 L0 10 L-5 4 L-6 -3 Z" fill="currentColor" fill-opacity="0.9"/>
+                <path d="M0 -9 L0 9 M0 -4 L-4 -5 M0 -4 L4 -5 M0 2 L-4 1 M0 2 L4 1" stroke="#0d100f" stroke-width="0.8" fill="none" stroke-opacity="0.5"/>
+            </g>
+            <g id="celtic-leaf-beech">
+                <path d="M0 -12 C-5 -6 -5 6 0 12 C5 6 5 -6 0 -12 Z" fill="currentColor" fill-opacity="0.9"/>
+                <path d="M0 -10 L0 10 M0 -5 L-3 -7 M0 -5 L3 -7 M0 0 L-3 -2 M0 0 L3 -2 M0 5 L-3 3 M0 5 L3 3" stroke="#0d100f" stroke-width="0.8" fill="none" stroke-opacity="0.5"/>
+            </g>
+            <g id="celtic-leaf-ivy">
+                <path d="M0 -12 L3 -6 L8 -8 L6 -2 L11 0 L6 3 L8 9 L2 7 L0 12 L-2 7 L-8 9 L-6 3 L-11 0 L-6 -2 L-8 -8 L-3 -6 Z" fill="currentColor" fill-opacity="0.9"/>
+                <path d="M0 -10 L0 10 M0 -4 L-5 -6 M0 -4 L5 -6 M0 2 L-5 4 M0 2 L5 4" stroke="#0d100f" stroke-width="0.8" fill="none" stroke-opacity="0.5"/>
+            </g>
+            <g id="celtic-leaf-laurel">
+                <path d="M0 -13 C-4 -7 -4 7 0 13 C4 7 4 -7 0 -13 Z" fill="currentColor" fill-opacity="0.9"/>
+                <path d="M0 -11 L0 11 M0 -6 L-2 -8 M0 -6 L2 -8 M0 0 L-2 -2 M0 0 L2 -2 M0 6 L-2 4 M0 6 L2 4" stroke="#0d100f" stroke-width="0.8" fill="none" stroke-opacity="0.5"/>
+            </g>
             <g id="celtic-spray">
                 <path d="M8 16 Q34 6 60 16 T112 16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.7"/>
                 <use href="#celtic-leaf" transform="translate(60 13) scale(0.75)"/>
-                <use href="#celtic-leaf" transform="translate(47 15) rotate(-42) scale(0.5)"/>
-                <use href="#celtic-leaf" transform="translate(73 15) rotate(42) scale(0.5)"/>
-                <use href="#celtic-leaf" transform="translate(33 16) rotate(-68) scale(0.38)"/>
-                <use href="#celtic-leaf" transform="translate(87 16) rotate(68) scale(0.38)"/>
+                <use href="#celtic-leaf-oak" transform="translate(47 15) rotate(-42) scale(0.5)"/>
+                <use href="#celtic-leaf-oak" transform="translate(73 15) rotate(42) scale(0.5)"/>
+                <use href="#celtic-leaf-laurel" transform="translate(33 16) rotate(-68) scale(0.38)"/>
+                <use href="#celtic-leaf-laurel" transform="translate(87 16) rotate(68) scale(0.38)"/>
                 <circle cx="60" cy="27" r="1.8" fill="#efe6d5" stroke="currentColor" stroke-width="0.5"/>
                 <circle cx="54" cy="29" r="1.5" fill="#efe6d5" stroke="currentColor" stroke-width="0.5"/>
                 <circle cx="66" cy="29" r="1.5" fill="#efe6d5" stroke="currentColor" stroke-width="0.5"/>
@@ -3440,6 +3460,44 @@
             ].join(' ');
         }
 
+        function renderScallopedRing(cx, cy, baseR, amplitude, waves, stroke) {
+            const steps = waves * 16;
+            const pts = [];
+            for (let i = 0; i <= steps; i++) {
+                const a = (i / steps) * 360;
+                const r = baseR + amplitude * Math.sin((i / steps) * waves * 2 * Math.PI);
+                const p = polarToCartesian(cx, cy, r, a);
+                pts.push(`${p.x.toFixed(2)} ${p.y.toFixed(2)}`);
+            }
+            return `<path d="M ${pts.join(' L ')} Z" fill="none" stroke="${stroke}" stroke-width="1" pointer-events="none" />`;
+        }
+
+        function renderFoliageRing(cx, cy, radius, count, leafScale) {
+            const ids = ['celtic-leaf-oak', 'celtic-leaf-birch', 'celtic-leaf-beech', 'celtic-leaf-ivy', 'celtic-leaf-laurel', 'celtic-leaf'];
+            const colors = ['#c4934b', '#64b6a1', '#a87c4f', '#7fa88f'];
+            let out = '<g pointer-events="none">';
+            for (let i = 0; i < count; i++) {
+                const a = (i / count) * 360;
+                const p = polarToCartesian(cx, cy, radius, a);
+                const id = ids[i % ids.length];
+                const col = colors[i % colors.length];
+                out += `<use href="#${id}" transform="translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${a.toFixed(2)}) scale(${leafScale})" color="${col}" />`;
+            }
+            out += '</g>';
+            return out;
+        }
+
+        function renderBerryRing(cx, cy, radius, count, dotR) {
+            let out = '<g pointer-events="none" fill="#efe6d5" fill-opacity="0.55">';
+            for (let i = 0; i < count; i++) {
+                const a = ((i + 0.5) / count) * 360;
+                const p = polarToCartesian(cx, cy, radius, a);
+                out += `<circle cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="${dotR}" />`;
+            }
+            out += '</g>';
+            return out;
+        }
+
         function renderWheelForYear(year, timeline, selectedDate, activeMonthObj, dayInCelticMonth, festivals, solarCardinals, prinniEvents, ivosRibbons, chthonicCivicEvents, nycthemeronState, astroToday) {
             const svg = document.getElementById('wheelSvg');
             const cx = 280, cy = 280;
@@ -3452,6 +3510,13 @@
             html += `<circle cx="${cx}" cy="${cy}" r="230" fill="#101413" stroke="#7c5826" stroke-width="1.4" />`;
             html += `<circle cx="${cx}" cy="${cy}" r="196" fill="none" stroke="rgba(196,147,75,0.25)" stroke-width="1" />`;
             html += `<circle cx="${cx}" cy="${cy}" r="120" fill="#0b0e0d" stroke="rgba(196,147,75,0.4)" stroke-width="1.5" />`;
+
+            // Decorazioni celtiche fogliari: linee a onda sui quadranti e corona di alberi
+            html += renderScallopedRing(cx, cy, 232, 3, 24, 'rgba(196,147,75,0.35)');
+            html += renderScallopedRing(cx, cy, 196, 2, 36, 'rgba(100,182,161,0.30)');
+            html += renderScallopedRing(cx, cy, 120, 2, 24, 'rgba(196,147,75,0.30)');
+            html += renderFoliageRing(cx, cy, 252, 48, 0.85);
+            html += renderBerryRing(cx, cy, 265, 48, 1.4);
 
             // 1. Anello Mesi Gregoriani (r = 198..228)
             const gregDays = getGregorianMonthLengths(year);
