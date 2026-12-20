@@ -3460,42 +3460,26 @@
             ].join(' ');
         }
 
-        function renderScallopedRing(cx, cy, baseR, amplitude, waves, stroke) {
-            const steps = waves * 16;
-            const pts = [];
-            for (let i = 0; i <= steps; i++) {
-                const a = (i / steps) * 360;
-                const r = baseR + amplitude * Math.sin((i / steps) * waves * 2 * Math.PI);
-                const p = polarToCartesian(cx, cy, r, a);
-                pts.push(`${p.x.toFixed(2)} ${p.y.toFixed(2)}`);
+        function renderMeanderRing(cx, cy, rInner, rOuter, teeth, stroke) {
+            const step = 360 / teeth;
+            const half = step / 2;
+            let d = '';
+            for (let k = 0; k < teeth; k++) {
+                const a0 = k * step;
+                const a1 = a0 + half;
+                const a2 = a0 + step;
+                const p0 = polarToCartesian(cx, cy, rInner, a0);
+                const p1 = polarToCartesian(cx, cy, rOuter, a0);
+                const p2 = polarToCartesian(cx, cy, rOuter, a1);
+                const p3 = polarToCartesian(cx, cy, rInner, a1);
+                const p4 = polarToCartesian(cx, cy, rInner, a2);
+                if (k === 0) d += `M ${p0.x.toFixed(2)} ${p0.y.toFixed(2)}`;
+                d += ` L ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`;
+                d += ` A ${rOuter} ${rOuter} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+                d += ` L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`;
+                d += ` A ${rInner} ${rInner} 0 0 1 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`;
             }
-            return `<path d="M ${pts.join(' L ')} Z" fill="none" stroke="${stroke}" stroke-width="1" pointer-events="none" />`;
-        }
-
-        function renderFoliageRing(cx, cy, radius, count, leafScale) {
-            const ids = ['celtic-leaf-oak', 'celtic-leaf-birch', 'celtic-leaf-beech', 'celtic-leaf-ivy', 'celtic-leaf-laurel', 'celtic-leaf'];
-            const colors = ['#c4934b', '#64b6a1', '#a87c4f', '#7fa88f'];
-            let out = '<g pointer-events="none">';
-            for (let i = 0; i < count; i++) {
-                const a = (i / count) * 360;
-                const p = polarToCartesian(cx, cy, radius, a);
-                const id = ids[i % ids.length];
-                const col = colors[i % colors.length];
-                out += `<use href="#${id}" transform="translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) rotate(${a.toFixed(2)}) scale(${leafScale})" color="${col}" />`;
-            }
-            out += '</g>';
-            return out;
-        }
-
-        function renderBerryRing(cx, cy, radius, count, dotR) {
-            let out = '<g pointer-events="none" fill="#efe6d5" fill-opacity="0.55">';
-            for (let i = 0; i < count; i++) {
-                const a = ((i + 0.5) / count) * 360;
-                const p = polarToCartesian(cx, cy, radius, a);
-                out += `<circle cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="${dotR}" />`;
-            }
-            out += '</g>';
-            return out;
+            return `<path d="${d} Z" fill="none" stroke="${stroke}" stroke-width="1" pointer-events="none" />`;
         }
 
         function renderWheelForYear(year, timeline, selectedDate, activeMonthObj, dayInCelticMonth, festivals, solarCardinals, prinniEvents, ivosRibbons, chthonicCivicEvents, nycthemeronState, astroToday) {
@@ -3511,12 +3495,10 @@
             html += `<circle cx="${cx}" cy="${cy}" r="196" fill="none" stroke="rgba(196,147,75,0.25)" stroke-width="1" />`;
             html += `<circle cx="${cx}" cy="${cy}" r="120" fill="#0b0e0d" stroke="rgba(196,147,75,0.4)" stroke-width="1.5" />`;
 
-            // Decorazioni celtiche fogliari: linee a onda sui quadranti e corona di alberi
-            html += renderScallopedRing(cx, cy, 232, 3, 24, 'rgba(196,147,75,0.35)');
-            html += renderScallopedRing(cx, cy, 196, 2, 36, 'rgba(100,182,161,0.30)');
-            html += renderScallopedRing(cx, cy, 120, 2, 24, 'rgba(196,147,75,0.30)');
-            html += renderFoliageRing(cx, cy, 252, 48, 0.85);
-            html += renderBerryRing(cx, cy, 265, 48, 1.4);
+            // Contorni a greca (meandro) dei quadranti, al posto delle linee diritte
+            html += renderMeanderRing(cx, cy, 229, 235, 48, 'rgba(196,147,75,0.4)');
+            html += renderMeanderRing(cx, cy, 193, 199, 60, 'rgba(100,182,161,0.35)');
+            html += renderMeanderRing(cx, cy, 117, 123, 36, 'rgba(196,147,75,0.35)');
 
             // 1. Anello Mesi Gregoriani (r = 198..228)
             const gregDays = getGregorianMonthLengths(year);
