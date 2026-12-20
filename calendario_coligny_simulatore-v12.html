@@ -585,25 +585,8 @@
                 <!-- PANNELLO CENTRALE HERO (6/12): GRANDE OROLOGIO LUNISOLARE     -->
                 <!-- ============================================================= -->
                 <section class="xl:col-span-6 order-1 xl:order-2 bg-museum/95 border border-bronze/35 rounded-2xl p-3 sm:p-4 shadow-2xl flex flex-col items-center xl:sticky xl:top-14">
-                    <div class="w-full flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-bronze/15">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-bronze/20 text-bronze-light border border-bronze/35 font-semibold">
-                                    Quadrante Principale
-                                </span>
-                                <span id="wheelTotalDaysBadge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-obsidian border border-bronze/25 text-bronze-light">
-                                    365 gg
-                                </span>
-                            </div>
-                            <h2 class="font-epigraphic text-xl sm:text-2xl font-bold text-bronze-light mt-1">
-                                Grande Orologio Lunisolare <span id="wheelYearTitle" class="text-parchment"></span>
-                            </h2>
-                            <p id="wheelSubtitleMode" class="text-xs text-parchment/65 xl:hidden">
-                                Corona: Trinox (3N) & Solstizi • Medio: Gregoriano • Confine Mesi: Nastri IVOS & Scambi ⇄ • Interno: Coligny + Prinni
-                            </p>
-                        </div>
-
-                        <!-- Controlli rapidi giorno intorno al quadrante centrale -->
+                    <div class="w-full flex flex-wrap items-center justify-center gap-2">
+                        <!-- Controlli rapidi giorno/anno intorno al quadrante centrale -->
                         <div class="flex flex-wrap items-center gap-1.5 bg-obsidian/85 p-1.5 rounded-xl border border-bronze/30">
                             <button type="button" onclick="stepYear(-1)" title="Anno precedente" class="px-2.5 py-1.5 rounded-lg bg-museum hover:bg-bronze/20 border border-bronze/30 text-xs font-mono text-bronze-light transition">
                                 -1A
@@ -624,7 +607,7 @@
                     </div>
 
                     <!-- Grande SVG Centrale dell'Orologio Lunisolare -->
-                    <div class="w-full max-w-[min(720px,calc(100vh_-_180px))] aspect-square relative my-2">
+                    <div class="w-full max-w-[min(760px,calc(100vh_-_140px))] aspect-square relative my-2">
                         <svg id="wheelSvg" viewBox="0 0 560 560" class="w-full h-full select-none drop-shadow-2xl"></svg>
                     </div>
 
@@ -4416,8 +4399,6 @@
             document.getElementById('headerRangeLabel').textContent = `${lustrumStart}–${lustrumEnd}`;
             document.getElementById('tabYearBadge').textContent = year;
             document.getElementById('tabLustrumBadge').textContent = `${lustrumStart}–${lustrumEnd}`;
-            document.getElementById('wheelYearTitle').textContent = year;
-            document.getElementById('wheelTotalDaysBadge').textContent = `${totalDaysInYear} gg${isLeapYear(year) ? ' (Bisestile)' : ''}`;
             document.getElementById('sliderYearLabel').textContent = year;
             document.getElementById('anchorYearInput').value = state.anchorLustrumYear;
             const engSel = document.getElementById('calendarEngineSelect');
