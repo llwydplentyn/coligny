@@ -423,12 +423,19 @@
                         Sopprime un intercalare ogni 6 lustri: 371 lunazioni in 30 anni
                     </div>
                 </div>
-                <button id="saeculumToggle" type="button" onclick="toggleSaeculum()" title="Attiva/Disattiva il Saeculum di Plinio: ogni 6° lustro (30 anni) il mese intercalare Ciallos viene soppresso, portando il ciclo a 371 lunazioni invece di 372" class="shrink-0 self-start sm:self-auto flex items-center gap-2 px-3 py-2 rounded-xl border transition-all bg-bronze-deep/60 border-bronze">
-                    <span id="saeculumStatusTitle" class="text-[11px] font-semibold text-bronze-light">Saeculum ON</span>
-                    <span id="saeculumPill" class="w-8 h-4 rounded-full bg-bronze p-0.5 flex items-center justify-end transition-all shrink-0">
-                        <span class="w-3 h-3 rounded-full bg-obsidian shadow"></span>
-                    </span>
-                </button>
+                <div class="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
+                    <label for="saeculumSuppressedSelect" class="text-[10.5px] text-parchment/65 whitespace-nowrap">Intercalare soppresso:</label>
+                    <select id="saeculumSuppressedSelect" onchange="onSaeculumSuppressChange(this.value)" title="Scegli quale mese intercalare sopprimere nel 6° lustro del saeculum" class="bg-museum border border-bronze/35 rounded-lg px-2 py-1.5 text-[11px] font-mono text-parchment focus:outline-none focus:border-bronze-light disabled:opacity-40">
+                        <option value="CIALLOS" selected>Ciallos (Anno 3)</option>
+                        <option value="QUIMONIOS">Quimonios (Anno 1)</option>
+                    </select>
+                    <button id="saeculumToggle" type="button" onclick="toggleSaeculum()" title="Attiva/Disattiva il Saeculum di Plinio: ogni 6° lustro (30 anni) l'intercalare scelto viene soppresso, portando il ciclo a 371 lunazioni invece di 372" class="flex items-center gap-2 px-3 py-2 rounded-xl border transition-all bg-bronze-deep/60 border-bronze">
+                        <span id="saeculumStatusTitle" class="text-[11px] font-semibold text-bronze-light">Saeculum ON</span>
+                        <span id="saeculumPill" class="w-8 h-4 rounded-full bg-bronze p-0.5 flex items-center justify-end transition-all shrink-0">
+                            <span class="w-3 h-3 rounded-full bg-obsidian shadow"></span>
+                        </span>
+                    </button>
+                </div>
             </div>
 
             <!-- Configurazione Ancoraggio del Lustro + Pulsanti Dinamici Feste + Slider Annuale -->
@@ -1296,8 +1303,8 @@
                             <li>Sul piano stagionale la deriva si riduce a 30 − (6 × 4,79) = <strong>1,27 giorni per 30 anni</strong>, cioè uno slittamento di un giorno ogni ~20-21 anni.</li>
                         </ul>
                     </div>
-                    <p><strong>Nota di metodo:</strong> le fonti non specificano <em>quale</em> dei due intercalari venga soppresso. Il simulatore adotta un'ipotesi esplicita: nel 6° lustro viene soppresso <strong>Ciallos</strong> (secondo intercalare, Anno 3) e conserva <strong>Quimonios</strong>. Il percorso è agganciato all'<strong>Anno 1 Lustro</strong> impostato nel pannello di controllo: il sesto lustro a partire da quell'ancora è il <em>saeculum</em>.</p>
-                    <p><strong>Come esplorarlo:</strong> nel pannello retrattile «Impostazioni astronomiche globali» trovi il toggle <strong>«4. Saeculum di Plinio»</strong>. Attivo di default, nel 6° lustro di ogni arco di 30 anni sopprime Ciallos; disattivandolo ogni lustro torna ad avere 2 intercalari (62 lunazioni). Nella tab <em>Ciclo Quinquennale</em> il contatore delle lunazioni e il badge «Saeculum» mostrano lo stato del lustro visualizzato.</p>
+                    <p><strong>Nota di metodo:</strong> le fonti non specificano <em>quale</em> dei due intercalari venga soppresso. Il simulatore offre quindi un selettore <strong>«Intercalare soppresso»</strong> nel pannello: per default <strong>Ciallos</strong> (Anno 3), ma è possibile scegliere <strong>Quimonios</strong> (Anno 1); nel 6° lustro l'altro intercalare resta conservato. Il percorso è agganciato all'<strong>Anno 1 Lustro</strong> impostato nel pannello di controllo: il sesto lustro a partire da quell'ancora è il <em>saeculum</em>.</p>
+                    <p><strong>Come esplorarlo:</strong> nel pannello retrattile «Impostazioni astronomiche globali» trovi il toggle <strong>«4. Saeculum di Plinio»</strong> con il selettore dell'intercalare da sopprimere. Attivo di default, nel 6° lustro di ogni arco di 30 anni sopprime l'intercalare scelto; disattivandolo ogni lustro torna ad avere 2 intercalari (62 lunazioni). Nella tab <em>Ciclo Quinquennale</em> il contatore delle lunazioni e il badge «Saeculum» mostrano lo stato del lustro visualizzato.</p>
                 </div>
             </section>
 
@@ -2703,6 +2710,7 @@
             festivalMode: 'lunisolar',
             intercalaryActive: true,
             saeculumActive: true, // Saeculum di Plinio: 1 intercalare soppresso ogni 6 lustri (30 anni, 371 lunazioni)
+            saeculumSuppressed: 'CIALLOS', // Intercalare soppresso nel saeculum: 'CIALLOS' (default) | 'QUIMONIOS'
             showPrinni: true,
             showPermutations: true,
             showIvos: true,
@@ -2765,9 +2773,11 @@
             lustraStarts.forEach((lStart, lIdx) => {
                 const isTargetLustrum = (lIdx === 1);
                 const saeculumHit = isSaeculumLustrum(lStart);
+                const suppressQuimonios = saeculumHit && state.saeculumSuppressed === 'QUIMONIOS';
+                const suppressCiallos = saeculumHit && state.saeculumSuppressed === 'CIALLOS';
                 for (let y = 1; y <= 5; y++) {
                     const gregRefYear = lStart + (y - 1);
-                    if (y === 1 && useIntercalary) {
+                    if (y === 1 && useIntercalary && !suppressQuimonios) {
                         sequenceDefs.push({
                             ...INTERCALARY_MONTHS.QUIMONIOS,
                             lustrumStart: lStart,
@@ -2777,7 +2787,7 @@
                         });
                     }
                     for (let m = 0; m < 12; m++) {
-                        if (y === 3 && m === 6 && useIntercalary && !saeculumHit) {
+                        if (y === 3 && m === 6 && useIntercalary && !suppressCiallos) {
                             sequenceDefs.push({
                                 ...INTERCALARY_MONTHS.CIALLOS,
                                 lustrumStart: lStart,
@@ -4816,7 +4826,8 @@
             const saecBadgeEl = document.getElementById('lustrumSaeculumBadge');
             if (saecBadgeEl) {
                 const isSaec = isSaeculumLustrum(lustrumStart);
-                saecBadgeEl.textContent = isSaec ? '⏳ Saeculum di Plinio: Ciallos soppresso (61 lunazioni)' : '';
+                const supName = state.saeculumSuppressed === 'QUIMONIOS' ? 'Quimonios' : 'Ciallos';
+                saecBadgeEl.textContent = isSaec ? `⏳ Saeculum di Plinio: ${supName} soppresso (61 lunazioni)` : '';
                 saecBadgeEl.classList.toggle('hidden', !isSaec);
             }
 
@@ -5139,32 +5150,45 @@
             updateSimulation();
         }
 
+        function onSaeculumSuppressChange(value) {
+            if (value !== 'CIALLOS' && value !== 'QUIMONIOS') return;
+            state.saeculumSuppressed = value;
+            updateSimulation();
+        }
+
         function updateSaeculumUI() {
             const btn = document.getElementById('saeculumToggle');
             const pill = document.getElementById('saeculumPill');
             const title = document.getElementById('saeculumStatusTitle');
             const sub = document.getElementById('saeculumStatusSub');
+            const select = document.getElementById('saeculumSuppressedSelect');
             if (!btn || !pill || !title || !sub) return;
+            const supName = state.saeculumSuppressed === 'QUIMONIOS' ? 'Quimonios' : 'Ciallos';
+            const keptName = state.saeculumSuppressed === 'QUIMONIOS' ? 'Ciallos' : 'Quimonios';
+            if (select) {
+                select.value = state.saeculumSuppressed;
+                select.disabled = !state.saeculumActive;
+            }
             const lStart = getLustrumStartForYear(state.currentYear);
             const isSaec = isSaeculumLustrum(lStart);
             if (!state.saeculumActive) {
-                btn.className = 'shrink-0 self-start sm:self-auto flex items-center gap-2 px-3 py-2 rounded-xl border transition-all bg-obsidian border-bronze/35';
+                btn.className = 'flex items-center gap-2 px-3 py-2 rounded-xl border transition-all bg-obsidian border-bronze/35';
                 pill.className = 'w-8 h-4 rounded-full bg-museum border border-bronze/40 p-0.5 flex items-center justify-start transition-all shrink-0';
                 title.textContent = 'Saeculum OFF';
                 sub.textContent = 'Disattivato: ogni lustro ha 2 intercalari (62 lunazioni)';
             } else if (isSaec) {
-                btn.className = 'shrink-0 self-start sm:self-auto flex items-center gap-2 px-3 py-2 rounded-xl border transition-all bg-bronze-deep/60 border-bronze-light';
+                btn.className = 'flex items-center gap-2 px-3 py-2 rounded-xl border transition-all bg-bronze-deep/60 border-bronze-light';
                 pill.className = 'w-8 h-4 rounded-full bg-bronze p-0.5 flex items-center justify-end transition-all shrink-0';
                 title.textContent = 'Saeculum ON • 6° lustro';
-                sub.textContent = `Lustro ${lStart}–${lStart + 4}: Ciallos soppresso, Quimonios conservato → 61 lunazioni (invece di 62)`;
+                sub.textContent = `Lustro ${lStart}–${lStart + 4}: ${supName} soppresso, ${keptName} conservato → 61 lunazioni (invece di 62)`;
             } else {
                 const idx = getLustrumIndex(lStart);
                 const r = ((idx % 6) + 6) % 6;
                 const nextSaecStart = state.anchorLustrumYear + (idx + (5 - r)) * 5;
-                btn.className = 'shrink-0 self-start sm:self-auto flex items-center gap-2 px-3 py-2 rounded-xl border transition-all bg-bronze-deep/60 border-bronze';
+                btn.className = 'flex items-center gap-2 px-3 py-2 rounded-xl border transition-all bg-bronze-deep/60 border-bronze';
                 pill.className = 'w-8 h-4 rounded-full bg-bronze p-0.5 flex items-center justify-end transition-all shrink-0';
                 title.textContent = 'Saeculum ON';
-                sub.textContent = `Attivo: ogni 6° lustro ha 1 intercalare (prossimo saeculum: ${nextSaecStart}–${nextSaecStart + 4}, Ciallos soppresso)`;
+                sub.textContent = `Attivo: ogni 6° lustro ha 1 intercalare (prossimo saeculum: ${nextSaecStart}–${nextSaecStart + 4}, ${supName} soppresso)`;
             }
         }
 
