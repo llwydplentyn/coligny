@@ -314,7 +314,7 @@
                     <span class="block text-xs uppercase tracking-wider text-bronze-light font-semibold">
                         3. Livelli Epigrafici & Tilt Lunare
                     </span>
-                    <div class="flex gap-1.5">
+                    <div class="flex flex-wrap gap-1.5">
                         <button id="intercalaryToggle" type="button" onclick="toggleIntercalary()" title="Attiva/Disattiva i mesi intercalari Quimonios e Ciallos" class="flex-1 flex items-center justify-between px-2 py-2 rounded-xl border transition-all bg-bronze-deep/60 border-bronze text-left min-w-0">
                             <div class="pr-1 min-w-0">
                                 <div id="intercalaryStatusTitle" class="text-[11px] font-semibold text-bronze-light truncate">
@@ -386,14 +386,14 @@
                             Vai a Oggi
                         </button>
                     </div>
-                    <div class="flex items-center gap-1">
+                    <div class="flex flex-wrap items-center gap-1">
                         <button type="button" onclick="stepYear(-1)" title="Anno precedente" class="px-2 py-2.5 rounded-xl bg-obsidian border border-bronze/35 hover:border-bronze-light text-xs font-mono text-bronze-light transition">
                             -1A
                         </button>
                         <button type="button" onclick="stepDay(-1)" title="Giorno precedente" class="px-2 py-2.5 rounded-xl bg-obsidian border border-bronze/35 hover:border-bronze-light text-bronze-light transition">
                             ←
                         </button>
-                        <input id="dateInput" type="date" class="w-full bg-obsidian border border-bronze/40 rounded-xl px-2 py-2 text-xs sm:text-sm font-mono text-parchment focus:outline-none focus:border-bronze-light">
+                        <input id="dateInput" type="date" class="flex-1 min-w-0 bg-obsidian border border-bronze/40 rounded-xl px-2 py-2 text-xs sm:text-sm font-mono text-parchment focus:outline-none focus:border-bronze-light">
                         <button type="button" onclick="stepDay(1)" title="Giorno successivo" class="px-2 py-2.5 rounded-xl bg-obsidian border border-bronze/35 hover:border-bronze-light text-bronze-light transition">
                             →
                         </button>
