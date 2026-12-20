@@ -525,7 +525,7 @@
                         <div class="flex items-center justify-between border-b border-bronze/35 pb-2.5 mb-2.5 gap-2">
                             <div class="min-w-0">
                                 <span id="plateCycleSubtitle" class="text-[9.5px] uppercase tracking-widest text-bronze-light/80 block truncate">Riproduzione Epigrafica</span>
-                                <h2 id="plateHeaderCode" class="font-epigraphic text-lg sm:text-xl font-extrabold engraved-text truncate">
+                                <h2 id="plateHeaderCode" class="font-epigraphic text-lg sm:text-xl font-extrabold engraved-text">
                                     M SAMON MAT
                                 </h2>
                             </div>
@@ -3779,7 +3779,9 @@
            5. RENDERING LAMINA EPIGRAFICA (CON MINI-LUNA DI ATENOUX, STAFFA 3 NOTTI E PRINNI)
            ========================================================================= */
         function renderBronzePlate(timeline, activeMonthObj, dayInCelticMonth, festivals, ivosRibbons) {
-            document.getElementById('plateHeaderCode').textContent = activeMonthObj.epigraphic;
+            const plateHeaderCodeEl = document.getElementById('plateHeaderCode');
+            plateHeaderCodeEl.textContent = activeMonthObj.epigraphic;
+            plateHeaderCodeEl.title = activeMonthObj.epigraphic;
             document.getElementById('plateCycleSubtitle').textContent =
                 `Riproduzione Epigrafica • Anno ${activeMonthObj.lustrumYear} del Lustro`;
             const totalDays = activeMonthObj.actualLength;
