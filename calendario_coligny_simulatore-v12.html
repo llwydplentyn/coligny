@@ -3460,28 +3460,6 @@
             ].join(' ');
         }
 
-        function renderMeanderRing(cx, cy, rInner, rOuter, teeth, stroke) {
-            const step = 360 / teeth;
-            const half = step / 2;
-            let d = '';
-            for (let k = 0; k < teeth; k++) {
-                const a0 = k * step;
-                const a1 = a0 + half;
-                const a2 = a0 + step;
-                const p0 = polarToCartesian(cx, cy, rInner, a0);
-                const p1 = polarToCartesian(cx, cy, rOuter, a0);
-                const p2 = polarToCartesian(cx, cy, rOuter, a1);
-                const p3 = polarToCartesian(cx, cy, rInner, a1);
-                const p4 = polarToCartesian(cx, cy, rInner, a2);
-                if (k === 0) d += `M ${p0.x.toFixed(2)} ${p0.y.toFixed(2)}`;
-                d += ` L ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`;
-                d += ` A ${rOuter} ${rOuter} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
-                d += ` L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`;
-                d += ` A ${rInner} ${rInner} 0 0 1 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`;
-            }
-            return `<path d="${d} Z" fill="none" stroke="${stroke}" stroke-width="1" pointer-events="none" />`;
-        }
-
         function renderWheelForYear(year, timeline, selectedDate, activeMonthObj, dayInCelticMonth, festivals, solarCardinals, prinniEvents, ivosRibbons, chthonicCivicEvents, nycthemeronState, astroToday) {
             const svg = document.getElementById('wheelSvg');
             const cx = 280, cy = 280;
@@ -3494,11 +3472,6 @@
             html += `<circle cx="${cx}" cy="${cy}" r="230" fill="#101413" stroke="#7c5826" stroke-width="1.4" />`;
             html += `<circle cx="${cx}" cy="${cy}" r="196" fill="none" stroke="rgba(196,147,75,0.25)" stroke-width="1" />`;
             html += `<circle cx="${cx}" cy="${cy}" r="120" fill="#0b0e0d" stroke="rgba(196,147,75,0.4)" stroke-width="1.5" />`;
-
-            // Contorni a greca (meandro) dei quadranti, al posto delle linee diritte
-            html += renderMeanderRing(cx, cy, 229, 235, 48, 'rgba(196,147,75,0.4)');
-            html += renderMeanderRing(cx, cy, 193, 199, 60, 'rgba(100,182,161,0.35)');
-            html += renderMeanderRing(cx, cy, 117, 123, 36, 'rgba(196,147,75,0.35)');
 
             // 1. Anello Mesi Gregoriani (r = 198..228)
             const gregDays = getGregorianMonthLengths(year);
