@@ -241,7 +241,7 @@
 <body class="min-h-screen font-sans antialiased selection:bg-bronze selection:text-obsidian">
 
     <!-- HEADER MUSEALE DINAMICO -->
-    <header class="border-b border-bronze/25 bg-museum/90 backdrop-blur-md sticky top-0 z-40">
+    <header class="border-b border-bronze/25 bg-museum/90 backdrop-blur-md">
         <div class="max-w-[1640px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div class="flex items-start sm:items-center gap-3.5">
                 <div class="w-11 h-11 rounded-xl bronze-plate flex items-center justify-center shrink-0 border border-bronze/50">
@@ -279,10 +279,44 @@
         </div>
     </header>
 
+    <!-- BARRA STICKY COMPATTA: SCORRIMENTO GIORNI SEMPRE DISPONIBILE -->
+    <div class="sticky top-0 z-40 bg-museum/95 backdrop-blur-md border-b border-bronze/25">
+        <div class="max-w-[1640px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="stepYear(-1)" title="Anno precedente" class="px-2 py-1.5 rounded-lg bg-obsidian border border-bronze/35 hover:border-bronze-light text-xs font-mono text-bronze-light transition">
+                    -1A
+                </button>
+                <button type="button" onclick="stepDay(-1)" title="Giorno precedente" class="px-2 py-1.5 rounded-lg bg-obsidian border border-bronze/35 hover:border-bronze-light text-xs font-mono text-bronze-light transition">
+                    ←
+                </button>
+                <button type="button" onclick="jumpToToday()" title="Torna alla data odierna" class="px-2 py-1.5 rounded-lg bg-verdigris-dark/60 hover:bg-verdigris-dark border border-verdigris/40 text-[11px] font-semibold text-verdigris-light transition">
+                    Oggi
+                </button>
+                <button type="button" onclick="stepDay(1)" title="Giorno successivo" class="px-2 py-1.5 rounded-lg bg-obsidian border border-bronze/35 hover:border-bronze-light text-xs font-mono text-bronze-light transition">
+                    →
+                </button>
+                <button type="button" onclick="stepYear(1)" title="Anno successivo" class="px-2 py-1.5 rounded-lg bg-obsidian border border-bronze/35 hover:border-bronze-light text-xs font-mono text-bronze-light transition">
+                    +1A
+                </button>
+            </div>
+            <input id="dateInput" type="date" aria-label="Data gregoriana" class="w-[150px] shrink-0 bg-obsidian border border-bronze/40 rounded-lg px-2 py-1.5 text-xs font-mono text-parchment focus:outline-none focus:border-bronze-light">
+            <input id="daySlider" type="range" min="0" max="364" value="0" class="bronze-slider flex-1 min-w-[140px]">
+            <div class="hidden lg:block text-[11px] text-parchment/75 whitespace-nowrap shrink-0">
+                Scorrimento <span id="sliderYearLabel" class="font-semibold text-parchment"></span>:
+                <strong id="dayOfYearBadge" class="font-mono text-bronze-light ml-1"></strong>
+            </div>
+        </div>
+    </div>
+
     <main class="max-w-[1640px] mx-auto px-4 sm:px-6 py-5 space-y-5">
 
         <!-- PANNELLO CONTROLLI ASTRONOMICI GLOBALI -->
-        <section class="bg-museum/95 border border-bronze/30 rounded-2xl p-4 sm:p-5 shadow-xl space-y-5">
+        <section class="bg-museum/95 border border-bronze/30 rounded-2xl p-4 sm:p-5 shadow-xl">
+            <button id="settingsToggle" type="button" class="w-full flex items-center justify-between gap-2 text-left" aria-expanded="true">
+                <span class="text-xs uppercase tracking-wider text-bronze-light font-semibold">Impostazioni astronomiche globali</span>
+                <span id="settingsChevron" class="text-bronze-light transition-transform">▼</span>
+            </button>
+            <div id="settingsContent" class="space-y-5 mt-3">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
                 
                 <!-- 1. Regola d'inizio mese -->
@@ -310,7 +344,7 @@
                 </div>
 
                 <!-- 3. Toggle Mesi Intercalari, PRINI & Tilt Assiale Lunare -->
-                <div class="lg:col-span-3 space-y-1.5">
+                <div class="lg:col-span-6 space-y-1.5">
                     <span class="block text-xs uppercase tracking-wider text-bronze-light font-semibold">
                         3. Livelli Epigrafici & Tilt Lunare
                     </span>
@@ -376,42 +410,12 @@
                     </div>
                 </div>
 
-                <!-- 4. Selettore Anno & Data Gregoriana Dinamica -->
-                <div class="lg:col-span-3 space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <label for="dateInput" class="block text-xs uppercase tracking-wider text-bronze-light font-semibold">
-                            4. Anno & Data Gregoriana
-                        </label>
-                        <button type="button" onclick="jumpToToday()" class="text-[11px] font-semibold text-verdigris-light hover:underline">
-                            Vai a Oggi
-                        </button>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1">
-                        <button type="button" onclick="stepYear(-1)" title="Anno precedente" class="px-2 py-2.5 rounded-xl bg-obsidian border border-bronze/35 hover:border-bronze-light text-xs font-mono text-bronze-light transition">
-                            -1A
-                        </button>
-                        <button type="button" onclick="stepDay(-1)" title="Giorno precedente" class="px-2 py-2.5 rounded-xl bg-obsidian border border-bronze/35 hover:border-bronze-light text-bronze-light transition">
-                            ←
-                        </button>
-                        <input id="dateInput" type="date" class="flex-1 min-w-0 bg-obsidian border border-bronze/40 rounded-xl px-2 py-2 text-xs sm:text-sm font-mono text-parchment focus:outline-none focus:border-bronze-light">
-                        <button type="button" onclick="stepDay(1)" title="Giorno successivo" class="px-2 py-2.5 rounded-xl bg-obsidian border border-bronze/35 hover:border-bronze-light text-bronze-light transition">
-                            →
-                        </button>
-                        <button type="button" onclick="stepYear(1)" title="Anno successivo" class="px-2 py-2.5 rounded-xl bg-obsidian border border-bronze/35 hover:border-bronze-light text-xs font-mono text-bronze-light transition">
-                            +1A
-                        </button>
-                    </div>
-                </div>
             </div>
 
             <!-- Configurazione Ancoraggio del Lustro + Pulsanti Dinamici Feste + Slider Annuale -->
             <div class="pt-3 border-t border-bronze/15 space-y-3">
                 <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
                     <div class="flex flex-wrap items-center gap-3 text-xs text-parchment/75">
-                        <div>
-                            Scorrimento <span id="sliderYearLabel" class="font-semibold text-parchment"></span>:
-                            <strong id="dayOfYearBadge" class="font-mono text-bronze-light ml-1"></strong>
-                        </div>
                         <div class="flex items-center gap-1.5 bg-obsidian/80 px-2.5 py-1 rounded-lg border border-bronze/25">
                             <label for="anchorYearInput" class="text-[11px] text-parchment/65">Anno 1 Lustro:</label>
                             <input id="anchorYearInput" type="number" min="1" max="9999" class="w-15 bg-museum border border-bronze/35 rounded px-1.5 py-0.5 text-xs font-mono text-bronze-light focus:outline-none focus:border-bronze-light text-center">
@@ -433,8 +437,6 @@
                     <!-- Pulsanti rapidi dinamici per le Feste Celtiche (con range 3 notti in modalità lunisolare) -->
                     <div id="dynamicFestivalsToolbar" class="flex flex-wrap items-center gap-1.5"></div>
                 </div>
-
-                <input id="daySlider" type="range" min="0" max="364" value="0" class="bronze-slider">
 
                 <!-- 5. BARRA INTERATTIVA DEL NYCTHEMERON CELTICO (TRAMONTO A COLIGNY 46°23' N • NOX DUCERE DIEM) -->
                 <div class="rounded-xl p-3 bg-obsidian/85 border border-purple-400/30 space-y-2">
@@ -486,6 +488,7 @@
                 <div id="driftAlertBox" class="rounded-xl p-3 bg-obsidian/90 border border-bronze/30 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
                 </div>
             </div>
+            </div>
         </section>
 
         <!-- ===================================================================== -->
@@ -503,7 +506,7 @@
                         <div class="flex items-center justify-between border-b border-bronze/35 pb-2.5 mb-2.5 gap-2">
                             <div class="min-w-0">
                                 <span id="plateCycleSubtitle" class="text-[9.5px] uppercase tracking-widest text-bronze-light/80 block truncate">Riproduzione Epigrafica</span>
-                                <h2 id="plateHeaderCode" class="font-epigraphic text-lg sm:text-xl font-extrabold engraved-text truncate">
+                                <h2 id="plateHeaderCode" class="font-epigraphic text-lg sm:text-xl font-extrabold engraved-text">
                                     M SAMON MAT
                                 </h2>
                             </div>
@@ -562,41 +565,9 @@
                 <!-- ============================================================= -->
                 <!-- PANNELLO CENTRALE HERO (6/12): GRANDE OROLOGIO LUNISOLARE     -->
                 <!-- ============================================================= -->
-                <section class="xl:col-span-6 order-1 xl:order-2 bg-museum/95 border border-bronze/35 rounded-2xl p-4 sm:p-6 shadow-2xl flex flex-col items-center xl:sticky xl:top-24">
-                    <div class="w-full flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-bronze/15">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-bronze/20 text-bronze-light border border-bronze/35 font-semibold">
-                                    Quadrante Principale
-                                </span>
-                                <span id="wheelTotalDaysBadge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-obsidian border border-bronze/25 text-bronze-light">
-                                    365 gg
-                                </span>
-                            </div>
-                            <h2 class="font-epigraphic text-xl sm:text-2xl font-bold text-bronze-light mt-1">
-                                Grande Orologio Lunisolare <span id="wheelYearTitle" class="text-parchment"></span>
-                            </h2>
-                            <p id="wheelSubtitleMode" class="text-xs text-parchment/65">
-                                Corona: Trinox (3N) & Solstizi • Medio: Gregoriano • Confine Mesi: Nastri IVOS & Scambi ⇄ • Interno: Coligny + Prinni
-                            </p>
-                        </div>
-
-                        <!-- Controlli rapidi giorno intorno al quadrante centrale -->
-                        <div class="flex items-center gap-1.5 bg-obsidian/85 p-1.5 rounded-xl border border-bronze/30">
-                            <button type="button" onclick="stepDay(-1)" title="Giorno precedente" class="px-2.5 py-1.5 rounded-lg bg-museum hover:bg-bronze/20 border border-bronze/30 text-xs font-mono text-bronze-light transition">
-                                ← -1g
-                            </button>
-                            <button type="button" onclick="jumpToToday()" title="Torna alla data odierna" class="px-2.5 py-1.5 rounded-lg bg-verdigris-dark/60 hover:bg-verdigris-dark border border-verdigris/40 text-xs font-semibold text-verdigris-light transition">
-                                Oggi
-                            </button>
-                            <button type="button" onclick="stepDay(1)" title="Giorno successivo" class="px-2.5 py-1.5 rounded-lg bg-museum hover:bg-bronze/20 border border-bronze/30 text-xs font-mono text-bronze-light transition">
-                                +1g →
-                            </button>
-                        </div>
-                    </div>
-
+                <section class="xl:col-span-6 order-1 xl:order-2 bg-museum/95 border border-bronze/35 rounded-2xl p-3 sm:p-4 xl:p-2 shadow-2xl flex flex-col items-center xl:sticky xl:top-14">
                     <!-- Grande SVG Centrale dell'Orologio Lunisolare -->
-                    <div class="w-full max-w-[660px] aspect-square relative my-3">
+                    <div class="w-full max-w-[min(800px,calc(100vh_-_100px))] aspect-square relative my-2">
                         <svg id="wheelSvg" viewBox="0 0 560 560" class="w-full h-full select-none drop-shadow-2xl"></svg>
                     </div>
 
@@ -3751,7 +3722,9 @@
            5. RENDERING LAMINA EPIGRAFICA (CON MINI-LUNA DI ATENOUX, STAFFA 3 NOTTI E PRINNI)
            ========================================================================= */
         function renderBronzePlate(timeline, activeMonthObj, dayInCelticMonth, festivals, ivosRibbons) {
-            document.getElementById('plateHeaderCode').textContent = activeMonthObj.epigraphic;
+            const plateHeaderCodeEl = document.getElementById('plateHeaderCode');
+            plateHeaderCodeEl.textContent = activeMonthObj.epigraphic;
+            plateHeaderCodeEl.title = activeMonthObj.epigraphic;
             document.getElementById('plateCycleSubtitle').textContent =
                 `Riproduzione Epigrafica • Anno ${activeMonthObj.lustrumYear} del Lustro`;
             const totalDays = activeMonthObj.actualLength;
@@ -4386,8 +4359,6 @@
             document.getElementById('headerRangeLabel').textContent = `${lustrumStart}–${lustrumEnd}`;
             document.getElementById('tabYearBadge').textContent = year;
             document.getElementById('tabLustrumBadge').textContent = `${lustrumStart}–${lustrumEnd}`;
-            document.getElementById('wheelYearTitle').textContent = year;
-            document.getElementById('wheelTotalDaysBadge').textContent = `${totalDaysInYear} gg${isLeapYear(year) ? ' (Bisestile)' : ''}`;
             document.getElementById('sliderYearLabel').textContent = year;
             document.getElementById('anchorYearInput').value = state.anchorLustrumYear;
             const engSel = document.getElementById('calendarEngineSelect');
@@ -5273,6 +5244,17 @@
                 updateSimulation();
             }
         });
+
+        const settingsToggleBtn = document.getElementById('settingsToggle');
+        const settingsContent = document.getElementById('settingsContent');
+        const settingsChevron = document.getElementById('settingsChevron');
+        function setSettingsOpen(open) {
+            settingsContent.classList.toggle('hidden', !open);
+            settingsChevron.classList.toggle('rotate-180', !open);
+            settingsToggleBtn.setAttribute('aria-expanded', String(open));
+        }
+        settingsToggleBtn.addEventListener('click', () => setSettingsOpen(settingsContent.classList.contains('hidden')));
+        if (window.matchMedia('(max-width: 1023px)').matches) setSettingsOpen(false);
 
         window.addEventListener('DOMContentLoaded', () => {
             renderLexiconCards();
