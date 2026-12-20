@@ -604,7 +604,10 @@
                         </div>
 
                         <!-- Controlli rapidi giorno intorno al quadrante centrale -->
-                        <div class="flex items-center gap-1.5 bg-obsidian/85 p-1.5 rounded-xl border border-bronze/30">
+                        <div class="flex flex-wrap items-center gap-1.5 bg-obsidian/85 p-1.5 rounded-xl border border-bronze/30">
+                            <button type="button" onclick="stepYear(-1)" title="Anno precedente" class="px-2.5 py-1.5 rounded-lg bg-museum hover:bg-bronze/20 border border-bronze/30 text-xs font-mono text-bronze-light transition">
+                                -1A
+                            </button>
                             <button type="button" onclick="stepDay(-1)" title="Giorno precedente" class="px-2.5 py-1.5 rounded-lg bg-museum hover:bg-bronze/20 border border-bronze/30 text-xs font-mono text-bronze-light transition">
                                 ← -1g
                             </button>
@@ -613,6 +616,9 @@
                             </button>
                             <button type="button" onclick="stepDay(1)" title="Giorno successivo" class="px-2.5 py-1.5 rounded-lg bg-museum hover:bg-bronze/20 border border-bronze/30 text-xs font-mono text-bronze-light transition">
                                 +1g →
+                            </button>
+                            <button type="button" onclick="stepYear(1)" title="Anno successivo" class="px-2.5 py-1.5 rounded-lg bg-museum hover:bg-bronze/20 border border-bronze/30 text-xs font-mono text-bronze-light transition">
+                                +1A
                             </button>
                         </div>
                     </div>
